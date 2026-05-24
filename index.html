@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Trợ Lý AI Giáo Dục Toàn Năng</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <header class="bg-indigo-600 text-white shadow-md py-4 px-6 mb-8">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-graduation-cap text-3xl text-yellow-300"></i>
+                <div>
+                    <h1 class="text-xl font-bold tracking-wide">EDU-PROMPT HUB</h1>
+                    <p class="text-xs text-indigo-200">Hệ thống giảm tải 80% hồ sơ sổ sách cho Giáo viên Việt Nam</p>
+                </div>
+            </div>
+            <button onclick="resetToHome()" class="bg-indigo-700 hover:bg-indigo-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition flex items-center space-x-2">
+                <i class="fa-solid fa-house"></i>
+                <span>Bắt đầu lại</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 pb-12">
+        
+        <div class="bg-white rounded-lg p-4 shadow-sm mb-6 flex items-center space-x-2 text-sm font-medium text-gray-500">
+            <span class="text-indigo-600"><i class="fa-solid fa-folder-tree mr-1"></i> Luồng vị trí:</span>
+            <div id="breadcrumb" class="flex items-center space-x-2">
+                <span class="text-gray-800">Trang chủ</span>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 min-h-[400px]">
+            <div class="border-b border-gray-100 pb-4 mb-6">
+                <h2 id="menu-title" class="text-xl font-bold text-gray-900 flex items-center">
+                    <i class="fa-solid fa-circle-dot text-indigo-500 mr-2 text-sm"></i>
+                    Vui lòng lựa chọn Cấp học của Thầy/Cô
+                </h2>
+                <p id="menu-subtitle" class="text-sm text-gray-500 mt-1">Hệ thống sẽ tự động rẽ nhánh các giải pháp phù hợp nhất.</p>
+            </div>
+
+            <div id="menu-options" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                </div>
+
+            <div id="result-screen" class="hidden space-y-8">
+                
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-5 relative">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-sm font-bold text-indigo-800 uppercase tracking-wider flex items-center">
+                            <i class="fa-solid fa-paste mr-2"></i> 1. Khu Vực Copy Prompt (Một chạm)
+                        </span>
+                        <button onclick="copyToClipboard()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-md text-xs font-semibold shadow transition flex items-center space-x-1">
+                            <i class="fa-solid fa-copy"></i>
+                            <span id="copy-btn-text">Copy cấu trúc</span>
+                        </button>
+                    </div>
+                    <p class="text-xs text-indigo-600 mb-2 font-medium">💡 Thầy/Cô có thể copy đoạn lệnh tiêu chuẩn này để dán vào ChatGPT hoặc Gemini cá nhân:</p>
+                    <textarea id="prompt-content" readonly class="w-full bg-gray-900 text-green-400 font-mono text-sm p-4 rounded-lg h-40 focus:outline-none resize-none border border-gray-800"></textarea>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+                    <span class="text-sm font-bold text-gray-800 uppercase tracking-wider flex items-center mb-4">
+                        <i class="fa-solid fa-flask text-pink-500 mr-2"></i> 2. Khu Vực Testing Trực Tiếp (Chạy thử nghiệm)
+                    </span>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 bg-gray-50 p-4 rounded-lg border border-gray-100">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Nhập Tên Bài Học:</label>
+                            <input id="input-lesson" type="text" placeholder="Ví dụ: Phép cộng trong phạm vi 6" class="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Thời Lượng (Số Tiết):</label>
+                            <input id="input-duration" type="text" placeholder="Ví dụ: 1 tiết hoặc 2 tiết" class="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div class="text-center mb-6">
+                        <button onclick="runTestSimulation()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-6 py-2.5 rounded-lg shadow transition inline-flex items-center space-x-2">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Bấm Chạy Thử Nghiệm Kết Quả AI</span>
+                        </button>
+                    </div>
+
+                    <div id="test-output-box" class="hidden border border-emerald-200 rounded-lg overflow-hidden">
+                        <div class="bg-emerald-50 border-b border-emerald-100 px-4 py-2 flex items-center justify-between">
+                            <span class="text-xs font-bold text-emerald-800 flex items-center">
+                                <i class="fa-solid fa-circle-check mr-1.5 text-emerald-600"></i> KẾT QUẢ GIẢ LẬP ĐẦU RA CHUẨN BIỂU MẪU VIỆT NAM
+                            </span>
+                            <span class="text-[10px] bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded font-mono">SUCCESS</span>
+                        </div>
+                        <div class="p-4 bg-white text-sm space-y-4" id="test-output-content">
+                            </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const eduDatabase = {
+            "Cấp Tiểu học": {
+                icon: "fa-child-reaching",
+                desc: "Từ Khối 1 đến Khối 5 theo chương trình GDPT mới",
+                next: {
+                    "Khối lớp 1": {
+                        "Môn Toán": {
+                            "Hỗ trợ Chuyên môn": {
+                                prompt: "<role>Bạn là Chuyên gia Sư phạm Toán Tiểu học.</role>\n<context>Bài dạy: [Tên Bài Học], thời lượng [Số Tiết].</context>\n<task>Hãy thiết kế 3 trò chơi khởi động lớp học toán vui nhộn và 1 bộ bài tập phân hóa 3 mức độ cho bài học trên.</task>",
+                                demo: (lesson, time) => `
+                                    <div class='font-bold text-indigo-900 mb-2'>🎯 3 TRÒ CHƠI KHỞI ĐỘNG CHO BÀI: ${lesson || 'Phép toán lớp 1'}</div>
+                                    <p class='mb-2'><strong>Trò chơi 1: Đi tìm nhạc trưởng số học</strong> (Thời gian: 5 phút). Cách chơi: Cho học sinh đếm kẹo theo nhịp bài hát...</p>
+                                    <div class='font-bold text-indigo-900 mt-4 mb-2'>📊 BỘ BÀI TẬP PHÂN HÓA (${time || '1 tiết'}):</div>
+                                    <table class='w-full border-collapse border border-gray-300 text-xs'>
+                                        <tr class='bg-gray-100'><th class='border p-2'>Mức độ</th><th class='border p-2'>Mẫu Câu Hỏi Do AI Tạo</th></tr>
+                                        <tr><td class='border p-2 font-bold text-green-600'>Cơ bản (Nhận biết)</td><td class='border p-2'>Đếm số bông hoa trong hình và điền dấu thích hợp...</td></tr>
+                                        <tr><td class='border p-2 font-bold text-orange-600'>Nâng cao (Vận dụng)</td><td class='border p-2'>Bạn An có 3 viên bi, bạn Bình cho thêm... Hỏi An có mấy viên?</td></tr>
+                                    </table>
+                                `
+                            },
+                            "Tác vụ Hành chính": {
+                                prompt: "<role>Bạn là Trợ lý Hành chính Giáo dục Tiểu học chuyên nghiệp.</role>\n<context>Soạn giáo án bài: [Tên Bài Học] thời lượng [Số Tiết] chuẩn mẫu Công văn 5512 Bộ GD&ĐT.</context>\n<task>Tạo đầy đủ cấu trúc: I. Mục tiêu (Năng lực đặc thù, phẩm chất); II. Thiết bị dạy học; III. Tiến trình 4 bước (Khởi động, Khám phá, Thực hành, Vận dụng).</task>",
+                                demo: (lesson, time) => `
+                                    <div class='text-center font-bold text-lg text-gray-900 mb-4'>KẾ HOẠCH BÀI DẠY (MẪU CÔNG VĂN 5512)</div>
+                                    <p class='mb-2'><strong>Tên bài học:</strong> ${lesson || 'Phép cộng trong phạm vi 6'} (${time || '1 tiết'})</p>
+                                    <div class='bg-gray-50 p-3 rounded border border-gray-200 space-y-3 text-xs'>
+                                        <div><strong class='text-indigo-700'>I. MỤC TIÊU BÀI HỌC:</strong><br>- Năng lực toán học: Biết thao tác gộp nhóm đồ vật.<br>- Phẩm chất: Rèn tính cẩn thận, yêu thích môn học.</div>
+                                        <div><strong class='text-indigo-700'>II. THIẾT BỊ DẠY HỌC:</strong><br>- Giáo viên: Bộ que tính mẫu, thẻ số.<br>- Học sinh: SGK, bảng con.</div>
+                                        <div><strong class='text-indigo-700'>III. TIẾN TRÌNH TỔ CHỨC CÁC HOẠT ĐỘNG:</strong><br>1. Hoạt động 1 (Khởi động)<br>2. Hoạt động 2 (Hình thành kiến thức mới)<br>3. Hoạt động 3 (Luyện tập thực hành)<br>4. Hoạt động 4 (Vận dụng mở rộng)</div>
+                                    </div>
+                                `
+                            }
+                        },
+                        "Môn Tiếng Việt": { /* Tương tự cho các môn khác */ }
+                    },
+                    "Khối lớp 2": { /* Dữ liệu mở rộng khối 2 */ },
+                    "Khối lớp 3": { /* Dữ liệu mở rộng khối 3 */ }
+                }
+            },
+            "Cấp Mầm non": { icon: "fa-baby", desc: "Hỗ trợ giáo án chủ đề cho nhà trẻ và mẫu giáo", next: {} },
+            "Cấp Trung học Cơ sở (THCS)": { icon: "fa-school", desc: "Từ Lớp 6 đến Lớp 9 theo chương trình đổi mới", next: {} },
+            "Cấp Trung học Phổ thông (THPT)": { icon: "fa-building-columns", desc: "Từ Lớp 10 đến Lớp 12 luyện thi chuyên sâu", next: {} }
+        };
+
+        // Biến toàn cục để theo dõi lịch sử luồng bấm chọn của người dùng (State Management)
+        let currentPath = [];
+        let currentData = eduDatabase;
+        let selectedPromptObj = null;
+
+        // Hàm khởi tạo và kết xuất UI giao diện ban đầu
+        function initMenu() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('menu-options').classList.remove('hidden');
+            document.getElementById('test-output-box').classList.add('hidden');
+            
+            const optionsContainer = document.getElementById('menu-options');
+            optionsContainer.innerHTML = '';
+
+            // Cập nhật thanh hiển thị luồng đường dẫn (UX Breadcrumb)
+            updateBreadcrumb();
+
+            // Nếu đi đến lá cuối cùng (Leaf Node - Trụ cột công việc)
+            if (currentData.prompt) {
+                displayFinalPrompt(currentData);
+                return;
+            }
+
+            // Đổi tiêu đề hướng dẫn tương ứng theo tầng để giáo viên hiểu rõ
+            const titleElement = document.getElementById('menu-title');
+            if (currentPath.length === 1) titleElement.innerHTML = `<i class="fa-solid fa-circle-dot text-indigo-500 mr-2 text-sm"></i>Vui lòng chọn Khối lớp`;
+            else if (currentPath.length === 2) titleElement.innerHTML = `<i class="fa-solid fa-circle-dot text-indigo-500 mr-2 text-sm"></i>Vui lòng chọn Môn học`;
+            else if (currentPath.length === 3) titleElement.innerHTML = `<i class="fa-solid fa-circle-dot text-indigo-500 mr-2 text-sm"></i>Thầy/Cô cần Hỗ trợ nhóm công việc nào?`;
+            else titleElement.innerHTML = `<i class="fa-solid fa-circle-dot text-indigo-500 mr-2 text-sm"></i>Vui lòng lựa chọn Cấp học của Thầy/Cô`;
+
+            // Đọc dữ liệu vòng lặp để sinh nút bấm
+            const keys = Object.keys(currentData);
+            if (keys.length === 0) {
+                optionsContainer.innerHTML = `<p class='text-gray-400 italic text-sm p-4 col-span-2 text-center'>Dữ liệu ngách này đang được Mentor viết Prompt bảo mật và sẽ cập nhật trong 24h tới...</p>`;
+                return;
+            }
+
+            keys.forEach(key => {
+                const item = currentData[key];
+                const btn = document.createElement('button');
+                btn.className = "bg-white hover:bg-indigo-50 border border-gray-200 hover:border-indigo-300 text-left p-4 rounded-xl shadow-sm transition duration-200 flex items-start space-x-4 group cursor-pointer";
+                
+                const iconClass = item.icon || (currentPath.length === 2 ? "fa-book" : "fa-arrow-right-to-bracket");
+                
+                btn.innerHTML = `
+                    <div class="bg-indigo-100 group-hover:bg-indigo-200 text-indigo-600 p-3 rounded-lg transition">
+                        <i class="fa-solid ${iconClass} text-lg"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-bold text-gray-900 group-hover:text-indigo-900">${key}</div>
+                        <div class="text-xs text-gray-500 mt-1">${item.desc || 'Bấm để truy cập danh mục con chi tiết'}</div>
+                    </div>
+                `;
+                btn.onclick = () => selectMenuOption(key);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // Hàm điều hướng sâu vào các nhánh con khi click chuột
+        function selectMenuOption(key) {
+            currentPath.push(key);
+            if (currentData[key].next) {
+                currentData = currentData[key].next;
+            } else {
+                currentData = currentData[key];
+            }
+            initMenu();
+        }
+
+        // Cập nhật Breadcrumb giúp người dùng định vị, tránh bị rối (UX Core)
+        function updateBreadcrumb() {
+            const container = document.getElementById('breadcrumb');
+            container.innerHTML = `<span class="cursor-pointer text-indigo-500 hover:underline" onclick="resetToHome()">Trang chủ</span>`;
+            
+            let tempPath = [];
+            currentPath.forEach((node, index) => {
+                tempPath.push(node);
+                container.innerHTML += `
+                    <i class="fa-solid fa-chevron-right text-[10px] text-gray-400"></i>
+                    <span class="text-gray-700 font-medium">${node}</span>
+                `;
+            });
+        }
+
+        // Nút reset quay về màn hình gốc
+        function resetToHome() {
+            currentPath = [];
+            currentData = eduDatabase;
+            selectedPromptObj = null;
+            document.getElementById('input-lesson').value = '';
+            document.getElementById('input-duration').value = '';
+            initMenu();
+        }
+
+        // Hàm bóc tách dữ liệu và kết xuất màn hình sản phẩm Prompt Cuối cùng
+        function displayFinalPrompt(promptObj) {
+            selectedPromptObj = promptObj;
+            document.getElementById('menu-options').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            document.getElementById('menu-title').innerHTML = `<i class="fa-solid fa-wand-magic-sparkles text-yellow-500 mr-2"></i> Trợ Lý Đã Khởi Tạo Thành Công!`;
+            document.getElementById('prompt-content').value = promptObj.prompt;
+        }
+
+        // Chức năng "Copy một chạm" - Sao chép chuỗi mã vào khay nhớ tạm
+        function copyToClipboard() {
+            const copyText = document.getElementById('prompt-content');
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(copyText.value);
+            
+            const btnText = document.getElementById('copy-btn-text');
+            btnText.innerText = "Đã copy thành công!";
+            setTimeout(() => { btnText.innerText = "Copy cấu trúc"; }, 2000);
+        }
+
+        // Chức năng "Testing trực tiếp" - Giả lập bộ máy RAG xử lý tài liệu trả kết quả mẫu
+        function runTestSimulation() {
+            if (!selectedPromptObj) return;
+            
+            const lesson = document.getElementById('input-lesson').value.trim();
+            const duration = document.getElementById('input-duration').value.trim();
+            
+            const outputBox = document.getElementById('test-output-box');
+            const outputContent = document.getElementById('test-output-content');
+            
+            outputBox.classList.remove('hidden');
+            // Đưa hiệu ứng loading giả lập tạo cảm giác chuyên nghiệp cao cho web
+            outputContent.innerHTML = `<p class="text-xs text-gray-400 italic flex items-center"><i class="fa-solid fa-spinner fa-spin mr-2 text-indigo-500"></i> Hệ thống AI đang đọc cấu trúc biểu mẫu Bộ Giáo dục và xử lý dữ liệu của Thầy/Cô...</p>`;
+            
+            setTimeout(() => {
+                outputContent.innerHTML = selectedPromptObj.demo(lesson, duration);
+            }, 1000);
+        }
+
+        // Kích hoạt chạy hệ thống lần đầu tiên khi tải trang
+        window.onload = initMenu;
+    </script>
+</body>
+</html>
